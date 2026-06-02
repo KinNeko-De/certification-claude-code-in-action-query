@@ -1,0 +1,17 @@
+{
+  "hooks": {
+    "PreToolUse": [
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node ${CLAUDE_PROJECT_DIR}/hooks/tsc.js"
+          }
+        ]
+      }
+    ]
+  }
+}

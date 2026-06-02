@@ -1,7 +1,14 @@
 import { Database } from "sqlite";
 
-export async function createSchema(db: Database) {
+export async function createSchema(db: Database, verbose: boolean) {
+  const log = (message: string) => {
+    if (verbose) console.log(message);
+  };
+
+  log("Creating database schema...");
+
   // 1. Customers table
+  log("Creating table 'customers'...");
   await db.exec(`
     CREATE TABLE IF NOT EXISTS customers (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -17,6 +24,7 @@ export async function createSchema(db: Database) {
     `);
 
   // 2. Addresses table
+  log("Creating table 'addresses'...");
   await db.exec(`
     CREATE TABLE IF NOT EXISTS addresses (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -35,6 +43,7 @@ export async function createSchema(db: Database) {
     `);
 
   // 3. Categories table
+  log("Creating table 'categories'...");
   await db.exec(`
     CREATE TABLE IF NOT EXISTS categories (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -48,6 +57,7 @@ export async function createSchema(db: Database) {
     `);
 
   // 4. Products table
+  log("Creating table 'products'...");
   await db.exec(`
     CREATE TABLE IF NOT EXISTS products (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -66,6 +76,7 @@ export async function createSchema(db: Database) {
     `);
 
   // 5. Inventory table
+  log("Creating table 'inventory'...");
   await db.exec(`
     CREATE TABLE IF NOT EXISTS inventory (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -82,6 +93,7 @@ export async function createSchema(db: Database) {
     `);
 
   // 6. Warehouses table
+  log("Creating table 'warehouses'...");
   await db.exec(`
     CREATE TABLE IF NOT EXISTS warehouses (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -95,6 +107,7 @@ export async function createSchema(db: Database) {
     `);
 
   // 7. Orders table
+  log("Creating table 'orders'...");
   await db.exec(`
     CREATE TABLE IF NOT EXISTS orders (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -117,6 +130,7 @@ export async function createSchema(db: Database) {
     `);
 
   // 8. Order items table
+  log("Creating table 'order_items'...");
   await db.exec(`
     CREATE TABLE IF NOT EXISTS order_items (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -133,6 +147,7 @@ export async function createSchema(db: Database) {
     `);
 
   // 9. Reviews table
+  log("Creating table 'reviews'...");
   await db.exec(`
     CREATE TABLE IF NOT EXISTS reviews (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -153,6 +168,7 @@ export async function createSchema(db: Database) {
     `);
 
   // 10. Customer segments table
+  log("Creating table 'customer_segments'...");
   await db.exec(`
     CREATE TABLE IF NOT EXISTS customer_segments (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -166,6 +182,7 @@ export async function createSchema(db: Database) {
     `);
 
   // 11. Promotions table
+  log("Creating table 'promotions'...");
   await db.exec(`
     CREATE TABLE IF NOT EXISTS promotions (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -183,6 +200,7 @@ export async function createSchema(db: Database) {
     `);
 
   // 12. Customer activity log table
+  log("Creating table 'customer_activity_log'...");
   await db.exec(`
     CREATE TABLE IF NOT EXISTS customer_activity_log (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -195,4 +213,6 @@ export async function createSchema(db: Database) {
         FOREIGN KEY (customer_id) REFERENCES customers(id)
     )
     `);
+
+  log("Schema creation complete: 12 tables ready.");
 }
